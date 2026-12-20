@@ -51,39 +51,39 @@ El proyecto tiene como objetivo construir un **entorno empresarial virtualizado*
 El laboratorio contempla una arquitectura **segmentada en diferentes zonas** para representar un entorno corporativo real, aplicando el principio de **Defensa en Profundidad**.
 
 ┌─────────────────────────────────────────────────────────────────────────┐
-│ 🌐 INTERNET │
+│                            🌐 INTERNET                                  │
 └────────────────────────────────────┬────────────────────────────────────┘
-│
-┌────────────────▼────────────────┐
-│ 🔥 FIREWALL PERIMETRAL │
-│ (pfSense) │
-│ NAT / IDS / Segmentación │
-└────────────────┬────────────────┘
-│
-┌──────────────────────┴──────────────────────┐
-│ │
-┌──────────▼──────────┐ ┌─────────────▼─────────────┐
-│ 🛡️ DMZ │ │ 🏢 LAN INTERNA │
-│ │ │ │
-│ ┌───────────────┐ │ │ ┌─────────────────────┐ │
-│ │ Proxy / WAP │ │ │ │ 🖥️ Windows Server │ │
-│ │ (Filtrado) │ │ │ │ 2016 Core │ │
-│ └───────────────┘ │ │ ├─────────────────────┤ │
-│ │ │ │ AD DS │ DNS │ DHCP │ │
-└─────────────────────┘ │ │ AD CS │ RRAS│ NPS │ │
-│ └─────────────────────┘ │
-│ ┌─────────────────────┐ │
-│ │ WSUS │ WDS │ File │ │
-│ └─────────────────────┘ │
-│ ┌─────────────────────┐ │
-│ │ 💻 Windows 10 (xN) │ │
-│ │ GPO / Hardening │ │
-│ └─────────────────────┘ │
-│ ┌─────────────────────┐ │
-│ │ 📡 SIEM / Wazuh │ │
-│ │ Monitorización SOC │ │
-│ └─────────────────────┘ │
-└───────────────────────────┘
+                                     │
+                    ┌────────────────▼────────────────┐
+                    │   🔥 FIREWALL PERIMETRAL        │
+                    │        (pfSense)                │
+                    │   NAT / IDS / Segmentación      │
+                    └────────────────┬────────────────┘
+                                     │
+              ┌──────────────────────┴──────────────────────┐
+              │                                             │
+   ┌──────────▼──────────┐                    ┌─────────────▼─────────────┐
+   │     🛡️ DMZ          │                    │      🏢 LAN INTERNA       │
+   │                     │                    │                           │
+   │  ┌───────────────┐  │                    │  ┌─────────────────────┐  │
+   │  │  Proxy / WAP  │  │                    │  │   🖥️ Windows Server │  │
+   │  │  (Filtrado)   │  │                    │  │      2016 Core      │  │
+   │  └───────────────┘  │                    │  ├─────────────────────┤  │
+   │                     │                    │  │  AD DS │ DNS │ DHCP │  │
+   └─────────────────────┘                    │  │  AD CS │ RRAS│ NPS  │  │
+                                              │  └─────────────────────┘  │
+                                              │  ┌─────────────────────┐  │
+                                              │  │  WSUS │ WDS │ File  │  │
+                                              │  └─────────────────────┘  │
+                                              │  ┌─────────────────────┐  │
+                                              │  │ 💻 Windows 10 (xN)  │  │
+                                              │  │   GPO / Hardening   │  │
+                                              │  └─────────────────────┘  │
+                                              │  ┌─────────────────────┐  │
+                                              │  │ 📡 SIEM / Wazuh     │  │
+                                              │  │  Monitorización SOC │  │
+                                              │  └─────────────────────┘  │
+                                              └───────────────────────────┘
 
 
 > ℹ️ **Nota**: La arquitectura representa el diseño objetivo del laboratorio. Los componentes se documentarán conforme avance su implementación.
@@ -175,31 +175,24 @@ El laboratorio contempla una arquitectura **segmentada en diferentes zonas** par
 
 ## 📂 Estructura del Repositorio
 windows-server-enterprise-lab/
-│
-├── 📄 README.md # Documentación principal
+├── 📄 README.md                            # Documentación principal
 ├── 📁 Documentation/
-│ └── 📕 Informe_Server_Windows_2016.pdf # Informe técnico completo
-│
+│   └── 📕 Informe_Server_Windows_2016.pdf  # Informe técnico completo
 ├── 📁 Architecture/
-│ ├── 🖼️ Network-Diagram.png # Diagrama de red
-│ └── 🖼️ Infrastructure-Design.png # Diseño de infraestructura
-│
+│   ├── 🖼️ Network-Diagram.png              # Diagrama de red
+│   └── 🖼️ Infrastructure-Design.png        # Diseño de infraestructura
 ├── 📁 Screenshots/
-│ ├── 📂 Active-Directory/ # Capturas de AD DS
-│ ├── 📂 DNS-DHCP/ # Capturas de servicios de red
-│ ├── 📂 Group-Policy/ # Capturas de GPOs
-│ ├── 📂 Security/ # Capturas de seguridad
-│ └── 📂 Monitoring/ # Capturas de SIEM
-│
+│   ├── 📂 Active-Directory/                # Capturas de AD DS
+│   ├── 📂 DNS-DHCP/                        # Capturas de servicios de red
+│   ├── 📂 Group-Policy/                    # Capturas de GPOs
+│   ├── 📂 Security/                        # Capturas de seguridad
+│   └── 📂 Monitoring/                      # Capturas de SIEM
 ├── 📁 PowerShell/
-│ ├── 📂 User-Management/ # Scripts de gestión de usuarios
-│ └── 📂 Administration/ # Scripts administrativos
-│
+│   ├── 📂 User-Management/                 # Scripts de gestión de usuarios
+│   └── 📂 Administration/                  # Scripts administrativos
 ├── 📁 GPO-Exports/
-│ └── 📂 Security/ # Backups de GPOs de seguridad
-│
-└── 📁 Audit-Reports/ # Informes de auditoría
-
+│   └── 📂 Security/                        # Backups de GPOs de seguridad
+└── 📁 Audit-Reports/                       # Informes de auditoría
 
 ---
 
